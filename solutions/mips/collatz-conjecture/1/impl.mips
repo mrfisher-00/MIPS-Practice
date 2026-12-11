@@ -1,0 +1,39 @@
+# | Register | Usage     | Type    | Description                                       |
+# | -------- | --------- | ------- | ------------------------------------------------- |
+# | `$a0`    | input     | integer | starting number                                   |
+# | `$v0`    | output    | integer | expected number of steps, -1 if number is invalid |
+# | `$t0-9`  | temporary | any     | used for temporary storage                        |
+
+.globl  steps
+
+steps:
+        	move $t1, $a0
+	li   $t2, 0            
+	li   $t7, 1
+	slt  $t9, $t1, $t7      
+	bne  $t9, $zero, zero  
+
+loop:
+	beq  $t7, $t1, return
+	andi $t9, $t1, 1
+	beq $t9, $zero, even
+
+	odd:
+        addi $t2, $t2, 1
+	add $t8, $t1, $zero
+	add $t1, $t1, $t8
+	add $t1, $t1, $t8
+	addi $t1, $t1, 1	
+	b loop
+
+        even:
+        addi $t2, $t2, 1
+	srl $t1, $t1, 1
+	b loop
+
+        zero:
+        li $t2, -1
+	return:
+	move $t1, $a0
+	move $v0, $t2
+        jr $ra
